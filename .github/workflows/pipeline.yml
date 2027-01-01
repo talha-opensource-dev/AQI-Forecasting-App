@@ -8,16 +8,16 @@ on:
 
 jobs:
   feature_pipeline:
-    runs-on: ubuntu-latest
-    if: github.event.schedule == '0 * * * *' || github.event_name == 'workflow_dispatch'  # Run every hour or on manual trigger
+    runs-on: ubuntu-24.04
+    if: github.event.schedule == '0 * * * *' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: "'3.12.16'"
+          python-version: '3.12.16'
 
       - name: Install dependencies
         run: |
@@ -32,16 +32,16 @@ jobs:
           python features_script.py
 
   training_pipeline:
-    runs-on: ubuntu-latest
-    if: github.event.schedule == '0 0 * * 0' || github.event_name == 'workflow_dispatch'  # Run only on Sunday midnight or manual trigger
+    runs-on: ubuntu-24.04
+    if: github.event.schedule == '0 0 * * 0' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: "'3.12.16'"
+          python-version: '3.12.16'
 
       - name: Install dependencies
         run: |
